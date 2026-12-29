@@ -1,83 +1,74 @@
 <div align="center">
-  <img src="assets/brand.png" width="88" alt="Логотип Verse">
-  <h1>Verse · Бета</h1>
-  <p><strong>Музыка в ритме твоего рабочего стола</strong></p>
-  <p>Windows 11 &nbsp; · &nbsp; C# / WPF &nbsp; · &nbsp; MIT</p>
+  <img src="assets/brand.png" width="88" alt="Verse logo">
+  <h1>Verse · Beta</h1>
+  <p><strong>Sing along right on your Windows 11 desktop.</strong></p>
+  <p><a href="https://github.com/sepp228/Verse/releases/download/v0.1.0-beta.3/Verse-v0.1.0-beta.3-win-x64.zip"><strong>Download Beta 3 for Windows 11 x64 ↓</strong></a> &nbsp; · &nbsp; <a href="https://github.com/sepp228/Verse/releases">All releases</a></p>
 </div>
 
-**Новое в Beta 3 · Меню и дата на 15 языках** — открой **Настройки → Часы → Язык**. День недели, месяц, все вкладки настроек и меню в трее переключатся вместе. Verse запомнит твой выбор.
+Play a song on YouTube and press **Win + D**. Follow the highlighted lyrics, watch the album art spin on a vinyl record, and skip tracks without going back to your browser.
 
-> **Verse пока в бете.** В песнях с длинным вступлением первые строки иногда появляются с задержкой, уже после начала вокала. Для некоторых треков текст пока недоступен.
+**New in Beta 3 · 15 languages** — Choose **Settings → Clock → Language** to switch the date, settings, and tray menu together. Verse remembers your choice.
 
-## [Скачать Verse для Windows 11 x64 ↓](https://github.com/sepp228/Verse/releases/download/v0.1.0-beta.3/Verse-v0.1.0-beta.3-win-x64.zip)
+> **Verse is still in beta.** On tracks with long intros, the first lines may appear after the vocals begin. Lyrics are unavailable for some songs.
 
-Распакуйте ZIP целиком в папку, доступную для записи, и запустите **Verse.exe**. Папку **VerseData** оставьте рядом с программой. Настройки открываются щелчком по значку Verse в трее.
+![Verse desktop preview with an English clock, vinyl player and synchronized lyrics](assets/desktop.png)
 
-[Все выпуски](https://github.com/sepp228/Verse/releases)
+*Preview with a sample track and illustrative wallpaper. Verse keeps your own wallpaper.*
 
-Включи песню на YouTube и нажми **Win + D**. На обоях появится текст, а обложка трека закрутится на виниловой пластинке. Переключай песни, следи за временем и подпевай, не возвращаясь в браузер.
+## Get started
 
-## Verse на рабочем столе
+1. Extract the entire ZIP to a folder you can write to.
+2. Run **Verse.exe** with **VerseData** next to it. No installation or build is required.
+3. Click the Verse icon in the system tray. To change the default Russian interface to English, open the first tab and pick **English** from the bottom dropdown.
+4. Drag each widget in the preview to move it. Adjust its width, height, and visibility independently. Changes save automatically.
 
-![Часы, плеер и синхронный текст на японском языке — LamazeP, 愛の詩](assets/desktop-lamazep.png)
+![Clock settings with English selected in the language menu](assets/settings.png)
+
+## Make it yours
+
+- **Clock** — Pick a color that suits your wallpaper and choose the language for the weekday and month.
+- **Player** — Pause, seek, or switch tracks using the translucent vinyl player. Available controls depend on your media player.
+- **Lyrics** — Lines scroll smoothly as the song plays. A music note marks instrumental breaks.
+
+Verse uses the active Windows media session. For YouTube, use a browser that shares track information, playback position, and controls with Windows.
+
+### Fine-tune the lyrics
+
+Right-click the Verse tray icon as a line begins. Choose **Sync by line** and select the line you just heard. If the timing gradually drifts, repeat near the end of the song.
+
+Use **Choose lyrics…** to import a UTF-8 LRC or TXT file. Timing is approximate without timestamps.
 
 <details>
-<summary>Ещё один пример · Pixies — Where Is My Mind?</summary>
+<summary>View lyrics settings with optional vocal detection enabled</summary>
 
-![Плеер Verse и подсветка текущей строки на английском языке](assets/desktop-pixies.png)
+![Lyrics settings showing the width, height and vocal detection controls](assets/lyrics.png)
 
 </details>
 
-Обои на скриншотах в комплект Verse не входят.
+## Privacy and audio
 
-### Настройки виджетов
+Verse sends the title and artist from your media session to [LRCLIB](https://lrclib.net/) and, if needed, [lyrics.ovh](https://github.com/NTag/lyrics.ovh). Titles can include video names. Verse stores settings, timing corrections, and imported lyrics beside the executable.
 
-![Настройки Verse с интерактивной схемой рабочего стола](assets/settings.png)
+**Vocal detection is off by default.** If you enable it in **Lyrics**, Verse may analyze audio from your output device through WASAPI at the start of a track. This can include other apps. Processing stays on your PC. Verse does not use your microphone, save audio to disk, or upload audio. Detection can be inaccurate.
 
-### Три виджета, один рабочий стол
+## Build from source
 
-- **Текст песни** плавно прокручивается и выделяет текущую строку. Во время проигрышей появляется нота.
-- **Плеер** с полупрозрачным фоном показывает обложку, исполнителя и время. Можно поставить трек на паузу, перемотать или переключить его.
-- **Часы** показывают время и дату на одном из 15 языков. Выбери цвет под свои обои.
-
-У каждого виджета свои размеры и положение. Перетащи его на схеме рабочего стола, а Verse запомнит раскладку.
-
-Verse получает данные от активного медиаплеера через Windows. Подходит для YouTube в браузере, который передаёт название трека, позицию и команды управления в системную медиасессию.
-
-## Сборка из исходников для разработчиков
-
-Нужна Windows 11 x64 с .NET Framework 4.8 и PowerShell. Скачайте исходники, распакуйте их в доступную для записи папку и выполните из корня проекта в 64-разрядном PowerShell
+On Windows 11 x64 with .NET Framework 4.8, open 64-bit PowerShell in the project folder and run
 
 ```powershell
 .\build.ps1
 .\bin\Verse.exe
 ```
 
-Скрипт использует системный компилятор C# и копирует локальную модель в `bin/VerseData`. Для переноса приложения скопируйте всю папку `bin`. Перед повторной сборкой закройте Verse через меню в трее.
+The script uses the system C# compiler and copies the local model to `bin/VerseData`. Copy the entire `bin` folder to move the app. Exit Verse from the tray before rebuilding.
 
-## Управление
-
-- Включите музыку, затем откройте рабочий стол сочетанием **Win + D**.
-- Щёлкните левой кнопкой по значку Verse в трее. Перетащите виджеты на схеме, настройте ширину, высоту и цвет часов.
-- Правая кнопка открывает меню синхронизации. Если начало клипа отличается от студийной версии, откройте меню в момент начала строки и выберите её в разделе **Синхронизировать по строке**. Для коррекции темпа повторите ближе к концу.
-- Через **Выбрать текст песни** можно подключить свой файл LRC или TXT в UTF-8. Без таймкодов прокрутка приблизительная.
-- Поддержка переключения треков и перемотки зависит от плеера. Для некоторых песен текст может отсутствовать.
-
-## Данные и звук
-
-Приложение обращается к [LRCLIB](https://lrclib.net/) и при отсутствии совпадения к [lyrics.ovh](https://github.com/NTag/lyrics.ovh). В запросы попадают названия из активной медиасессии и имена исполнителей. Это могут быть и заголовки видео. Настройки, ручные поправки и импортированные тексты хранятся рядом с программой.
-
-Поиск начала вокала по умолчанию выключен. Включить его можно в разделе **Текст песни**. В начале некоторых записей Verse анализирует общий звук устройства вывода через WASAPI. В него может попасть звук других программ. Микрофон не используется, аудио не записывается на диск и не отправляется в сеть. Определение начала вокала может ошибаться.
-
-## Устройство проекта
-
-| Файл | Назначение |
+| Files in `src/` | Purpose |
 | --- | --- |
-| src/Combined.cs | Запуск, рабочий стол, медиасессии и вывод строк |
-| src/Clock.cs, Player.cs, Panel.cs | Виджеты и окно настроек |
-| src/LyricsSearch.cs, Tracks.cs, CueSheet.cs | Подбор записи, обработка LRC и синхронизация |
-| src/VerseLoopback.cs, Onset.cs, Engine.cs | Локальная обработка звука и Windows ML |
+| Combined.cs | Startup, desktop integration, media sessions, and lyric rendering |
+| Clock.cs, Player.cs, Panel.cs | Widgets and settings |
+| LyricsSearch.cs, Tracks.cs, CueSheet.cs | Track matching, LRC parsing, and timing |
+| VerseLoopback.cs, Onset.cs, Engine.cs | Local audio analysis and Windows ML |
 
-## Лицензии
+## Licenses
 
-Исходный код Verse распространяется по [лицензии MIT](LICENSE). Для модели Google YAMNet в [формате ONNX](https://huggingface.co/audiomagic/yamnet-onnx) действует [Apache 2.0](VerseData/LICENSE.txt). См. [описание модели и сведения о конвертации](VerseData/YAMNet.md). Тексты песен в репозиторий не входят.
+Verse source code uses the [MIT license](LICENSE). The [ONNX version of Google YAMNet](https://huggingface.co/audiomagic/yamnet-onnx) uses [Apache 2.0](VerseData/LICENSE.txt). See the [model and conversion notes](VerseData/YAMNet.md). Verse does not ship a lyrics catalog.
