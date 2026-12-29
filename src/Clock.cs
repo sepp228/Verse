@@ -12,7 +12,30 @@ class DeskClock {
     [DllImport("user32.dll")]static extern int GetWindowLong(IntPtr h,int n);
     [DllImport("user32.dll")]static extern int SetWindowLong(IntPtr h,int n,int val);
     readonly string file=System.IO.Path.ChangeExtension(Forms.Application.ExecutablePath,".clock");
-    readonly CultureInfo ru=CultureInfo.GetCultureInfo("ru-RU");
+    public static readonly string[] Codes={"ru-RU","en-US","uk-UA","tt-RU","kk-KZ","de-DE","fr-FR","es-ES","it-IT","pt-BR","tr-TR","pl-PL","ja-JP","ko-KR","zh-CN"};
+    public static readonly string[] Names={"Русский","English","Українська","Татарча","Қазақша","Deutsch","Français","Español","Italiano","Português","Türkçe","Polski","日本語","한국어","简体中文"};
+    public int Language {get;private set;}
+    public void SetLanguage(int index){
+        Language=index;
+        stamp=DateTime.MinValue;
+        Update(DateTime.Now);
+        Resize(percent,true);
+    }
+    public static string FormatDate(DateTime now,int index){
+        var c=CultureInfo.GetCultureInfo(Codes[index]);
+        string pattern="dddd, d MMMM";
+        switch(c.Name){
+            case "en-US":pattern="dddd, MMMM d";break;
+            case "de-DE":pattern="dddd, d. MMMM";break;
+            case "fr-FR":case "it-IT":case "pl-PL":pattern="dddd d MMMM";break;
+            case "es-ES":case "pt-BR":pattern="dddd, d 'de' MMMM";break;
+            case "tr-TR":case "tt-RU":pattern="d MMMM dddd";break;
+            case "ja-JP":case "zh-CN":pattern="M月d日 dddd";break;
+            case "ko-KR":pattern="M월 d일 dddd";break;
+        }
+        var s=now.ToString(pattern,c);
+        return c.Name=="ru-RU"?c.TextInfo.ToTitleCase(s):c.TextInfo.ToUpper(s.Substring(0,1))+s.Substring(1);
+    }
     Window w;TextBlock time,date;IntPtr hwnd;double dpi;int percent=100;public int High=100;bool moving;
     DateTime stamp;
     public DeskClock(Forms.ContextMenuStrip menu){
@@ -20,11 +43,11 @@ class DeskClock {
 <Viewbox Stretch='Fill'><Canvas Width='288' Height='152'>
 <Canvas.Effect><DropShadowEffect BlurRadius='6' ShadowDepth='1.5' Opacity='.54'/></Canvas.Effect>
 <TextBlock Name='time' Canvas.Left='6' Canvas.Top='-9' FontSize='88' FontWeight='Normal' Typography.NumeralAlignment='Tabular'/>
-<TextBlock Name='date' Canvas.Left='11' Canvas.Top='102' FontSize='19' Foreground='#F6FFFFFF'/>
+<Viewbox Canvas.Left='11' Canvas.Top='102' MaxWidth='266' MaxHeight='29' StretchDirection='DownOnly'><TextBlock Name='date' FontSize='19' Foreground='#F6FFFFFF'/></Viewbox>
 </Canvas></Viewbox></Window>");
         time=(TextBlock)w.FindName("time");date=(TextBlock)w.FindName("date");
         w.Left=60;w.Top=46;
-        try{var a=System.IO.File.ReadAllText(file).Split(',');w.Left=int.Parse(a[0]);w.Top=int.Parse(a[1]);percent=int.Parse(a[2]);High=a.Length>3?int.Parse(a[3]):percent;}catch{}
+        try{var a=System.IO.File.ReadAllText(file).Split(',');w.Left=int.Parse(a[0]);w.Top=int.Parse(a[1]);percent=int.Parse(a[2]);High=a.Length>3?int.Parse(a[3]):percent;Language=a.Length>4?Math.Max(0,Array.IndexOf(Codes,a[4].Trim())):0;}catch{}
         Resize(percent,false);
         hwnd=new WindowInteropHelper(w).EnsureHandle();
         dpi=HwndSource.FromHwnd(hwnd).CompositionTarget.TransformToDevice.M11;
@@ -62,12 +85,12 @@ class DeskClock {
         w.Width=288*percent/100.0;w.Height=152*High/100.0;
         w.Left=Math.Max(a.Left,Math.Min(w.Left,a.Right-w.Width));
         w.Top=Math.Max(a.Top,Math.Min(w.Top,a.Bottom-w.Height));
-        if(save)try{System.IO.File.WriteAllText(file,(int)w.Left+","+(int)w.Top+","+percent+","+High);}catch{Forms.MessageBox.Show("Не удалось сохранить настройки часов.");}
+        if(save)try{System.IO.File.WriteAllText(file,(int)w.Left+","+(int)w.Top+","+percent+","+High+","+Codes[Language]);}catch{Forms.MessageBox.Show("Не удалось сохранить настройки часов.");}
     }
     void Update(DateTime now){
         if(now.Ticks/TimeSpan.TicksPerMinute==stamp.Ticks/TimeSpan.TicksPerMinute)return;
         stamp=now;time.Text=now.ToString("HH:mm",CultureInfo.InvariantCulture);
-        date.Text=ru.TextInfo.ToTitleCase(now.ToString("dddd, d MMMM",ru));
+        date.Text=FormatDate(now,Language);
     }
     public void SyncVisibility(){
         if(!Enabled){if(w.IsVisible)w.Hide();return;}Update(DateTime.Now);

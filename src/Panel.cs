@@ -56,9 +56,9 @@ class VersePanel {
         if(w!=null){if(w.WindowState==WindowState.Minimized)w.WindowState=WindowState.Normal;w.Activate();return;}
         sizes[0]=clock.Percent;heights[0]=clock.High;
         var area=SystemParameters.WorkArea;
-        w=new Window{Title="Verse  ·  Настройки",Width=Math.Min(986,area.Width-12),Height=Math.Min(578,area.Height-12),WindowStartupLocation=WindowStartupLocation.CenterScreen,Background=B("#10121B"),FontFamily=new FontFamily("Segoe UI"),ResizeMode=ResizeMode.CanMinimize};
+        w=new Window{Title="Verse  ·  Настройки",Width=Math.Min(986,area.Width-12),Height=Math.Min(616,area.Height-12),WindowStartupLocation=WindowStartupLocation.CenterScreen,Background=B("#10121B"),FontFamily=new FontFamily("Segoe UI"),ResizeMode=ResizeMode.CanMinimize};
         w.Closed+=(o,e)=>{w=null;map=null;};
-        var root=new StackPanel{Width=968,Height=538,Background=B("#10121B")};
+        var root=new StackPanel{Width=968,Height=576,Background=B("#10121B")};
         w.Content=new Viewbox{Child=root};
         var header=new DockPanel{Margin=new Thickness(26,20,26,20)};
         var logo=new System.Windows.Media.Imaging.BitmapImage();
@@ -84,7 +84,7 @@ class VersePanel {
         var frame=Round(map,"#181A25",15,0);frame.Height=314;left.Children.Add(frame);
         var tip=T("Перетащите виджет на схеме, чтобы изменить его положение",13,"#A9ADC1");tip.Margin=new Thickness(2,16,0,0);left.Children.Add(tip);
         options=new StackPanel();
-        var card=Round(options,"#1C1F2D",18,22);card.Width=346;card.Height=428;card.Margin=new Thickness(20,0,0,0);main.Children.Add(card);
+        var card=Round(options,"#1C1F2D",18,22);card.Width=346;card.Height=466;card.Margin=new Thickness(20,0,0,0);main.Children.Add(card);
         Select(selected);w.Show();w.Activate();
     }
     void Select(int i){
@@ -111,6 +111,18 @@ class VersePanel {
                 ring.BorderBrush=B(hex==tint?"#FFFFFF":"Transparent");ring.BorderThickness=new Thickness(1.5);ring.Margin=new Thickness(0,0,5,0);ring.Cursor=Cursors.Hand;
                 ring.MouseLeftButtonDown+=(o,e)=>{Tint(hex);Select(0);};palette.Children.Add(ring);
             }
+            var langRow=new DockPanel{Margin=new Thickness(0,14,0,0)};
+            var lang=ActionButton(DeskClock.Names[clock.Language]+"   ▾");
+            lang.Width=158;lang.ToolTip="Язык дня недели и месяца";
+            var list=new ContextMenu{MaxHeight=390,MinWidth=158,Background=B("#25283A"),Foreground=Brushes.White};
+            for(int j=0;j<DeskClock.Names.Length;j++){
+                int index=j;
+                var choice=new MenuItem{Header=DeskClock.Names[j],IsChecked=clock.Language==j};
+                choice.Click+=(o,e)=>{clock.SetLanguage(index);Select(0);};
+                list.Items.Add(choice);
+            }
+            lang.Click+=(o,e)=>{list.PlacementTarget=lang;list.Placement=System.Windows.Controls.Primitives.PlacementMode.Bottom;list.IsOpen=true;};
+            DockPanel.SetDock(lang,Dock.Right);langRow.Children.Add(lang);langRow.Children.Add(T("Язык даты",15));options.Children.Add(langRow);
         }else{
             if(i==2){
                 var voice=ActionButton(instance.VoiceEnabled?"Поиск вокала   ·   Включён":"Поиск вокала   ·   Выключен");
