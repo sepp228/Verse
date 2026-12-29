@@ -53,7 +53,7 @@ class DeskClock {
         dpi=HwndSource.FromHwnd(hwnd).CompositionTarget.TransformToDevice.M11;
         Mode(false);Update(DateTime.Now);
         w.MouseLeftButtonDown+=(o,e)=>{if(!moving)return;w.DragMove();Mode(false);Resize(percent,true);};
-        var move=menu.Items.Add("Переместить часы",null,(o,e)=>Mode(!moving));
+        var move=menu.Items.Add(Ui.Move+" · "+Ui.Clock,null,(o,e)=>Mode(!moving));
         var sizes=new Forms.ToolStripMenuItem("Размер часов");menu.Items.Add(sizes);
         for(int i=50;i<=200;i+=10){
             int value=i;
@@ -62,7 +62,7 @@ class DeskClock {
             sizes.DropDownOpening+=(o,e)=>item.Checked=percent==value && High==value;
             sizes.DropDownItems.Add(item);
         }
-        menu.Opening+=(o,e)=>{move.Text=moving?"Закрепить часы":"Переместить часы";sizes.Text="Размер часов · "+percent+" × "+High+"%";};
+        menu.Opening+=(o,e)=>{move.Text=moving?Ui.Lock+" · "+Ui.Clock:Ui.Move+" · "+Ui.Clock;sizes.Text=Ui.Size+" · "+Ui.Clock+" · "+percent+" × "+High+"%";};
         menu.Items.Add(new Forms.ToolStripSeparator());
     }
     public int Percent{get{return percent;}}

@@ -326,14 +326,14 @@ partial class Verse {
             frames.Start();
         }catch{Hide();}
     }
-    NotifyIcon status; public void Status(string msg){if(status!=null && status.Text!="Verse · "+msg)status.Text="Verse · "+msg;}
+    NotifyIcon status; public void Status(string msg){msg=Ui.TranslateStatus(msg);if(status!=null && status.Text!="Verse · "+msg)status.Text="Verse · "+msg;}
     bool autoDemo=true;int demoTicks=0; void Run(){
         using(var menu=new ContextMenuStrip())
-        using(var tray=new NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath),Text="Verse · Текст на рабочем столе",ContextMenuStrip=menu})
+        using(var tray=new NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath),Text="Verse",ContextMenuStrip=menu})
         using(var timer=new Timer{Interval=400}){
             menu.Items.Add("Показать пример",null,(o,e)=>{autoDemo=false;demoTicks=34;view.Demo();});
-            var clock=new DeskClock(menu);var player=new Player();var mp=menu.Items.Add("Переместить плеер",null,(o,e)=>player.Move());menu.Opening+=(o,e)=>mp.Text=player.Moving?"Закрепить плеер":"Переместить плеер";var move=menu.Items.Add("Переместить текст",null,(o,e)=>view.MoveMode());menu.Opening+=(o,e)=>move.Text=view.Editing?"Закрепить здесь":"Переместить текст";menu.Items.Add(new ToolStripSeparator());
-            SetupLocal(menu);LoadVoice();LoadDelay();var label=menu.Items.Add("");label.Enabled=false;menu.Opening+=(o,e)=>{var current=CurrentPosition();double diff=Math.Round(current-LyricTime(current),1);label.Text=record==""?"Нет активного текста":(offsets.ContainsKey(record)?"Эта запись · ":"Авто · ")+(diff==0?"без сдвига":Math.Abs(diff)+" с "+(diff>0?"позже":"раньше"));};
+            var clock=new DeskClock(menu);var player=new Player();var mp=menu.Items.Add(Ui.Move+" · "+Ui.Player,null,(o,e)=>player.Move());menu.Opening+=(o,e)=>mp.Text=player.Moving?Ui.Lock+" · "+Ui.Player:Ui.Move+" · "+Ui.Player;var move=menu.Items.Add(Ui.Move+" · "+Ui.Lyrics,null,(o,e)=>view.MoveMode());menu.Opening+=(o,e)=>move.Text=view.Editing?Ui.Lock+" · "+Ui.Lyrics:Ui.Move+" · "+Ui.Lyrics;menu.Items.Add(new ToolStripSeparator());
+            SetupLocal(menu);LoadVoice();LoadDelay();var label=menu.Items.Add("");label.Enabled=false;menu.Opening+=(o,e)=>{var current=CurrentPosition();double diff=Math.Round(current-LyricTime(current),1);label.Text=record==""?Ui.Idle:(offsets.ContainsKey(record)?Ui.Track+" · ":Ui.Auto+" · ")+(diff==0?Ui.Zero:diff.ToString("+0.#;-0.#")+" s");};
             AddSyncMenu(menu);menu.Items.Add("Текст раньше на 1 с",null,(o,e)=>Nudge(-1));
             menu.Items.Add("Текст позже на 1 с",null,(o,e)=>Nudge(1));
             menu.Items.Add("Вернуть автоподбор",null,(o,e)=>SetDelay(null));
@@ -421,7 +421,7 @@ partial class Verse {
             if(!sync.Enabled)return;
             int session=serial;
             double at=CurrentPosition();
-            var caption=sync.DropDownItems.Add("Какая строка началась в "+TimeSpan.FromSeconds(Math.Max(0,at)).ToString(@"m\:ss")+"?");
+            var caption=sync.DropDownItems.Add(Ui.Which+" "+TimeSpan.FromSeconds(Math.Max(0,at)).ToString(@"m\:ss")+"?");
             caption.Enabled=false;
             int number=0;
             foreach(var line in lines.Where(v=>v.Item2!=Note)){
